@@ -1,0 +1,42 @@
+% Shared style for cv_it.tex / cv_en.tex (pdflatex, Overleaf-compatible)
+\ProvidesPackage{cvstyle}
+\RequirePackage[a4paper,left=0.8cm,right=1cm,top=1cm,bottom=0.8cm]{geometry}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault}
+\RequirePackage{xcolor,tikz,graphicx,eso-pic,enumitem,fontawesome5}
+\RequirePackage[hidelinks]{hyperref}
+
+\definecolor{cvred}{HTML}{C00000}
+\definecolor{cvgrey}{HTML}{3F3F3F}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.05}
+
+% red vertical bar on every page
+\AddToShipoutPictureBG{\AtPageLowerLeft{\hspace*{7.15cm}\textcolor{cvred}{\rule{0.22cm}{\paperheight}}}}
+
+\newlength{\leftw}\setlength{\leftw}{6.0cm}
+\newlength{\rightw}\setlength{\rightw}{11.6cm}
+\newlength{\datew}\setlength{\datew}{2.75cm}
+
+\setlist[itemize]{leftmargin=1.2em,label=\textbullet,itemsep=0pt,topsep=2pt,parsep=0pt}
+
+\newcommand{\photo}[1]{%
+  \centering\begin{tikzpicture}
+    \clip (0,0) circle (2.15cm);
+    \node at (0,0) {\includegraphics[width=4.3cm]{#1}};
+  \end{tikzpicture}\par}
+\newcommand{\cvname}[2]{%
+  \vspace{4pt}{\centering\color{cvgrey}\fontsize{25}{29}\selectfont\bfseries #1\\#2\par}}
+\newcommand{\sidesection}[1]{%
+  \vspace{10pt}{\centering\color{cvred}\large\bfseries\MakeUppercase{#1}\par}\vspace{4pt}}
+\newcommand{\contact}[2]{\makebox[1.9em][l]{\large #1}\parbox[t]{\dimexpr\leftw-1.9em}{#2}\par\vspace{4pt}}
+
+\newcommand{\cvsection}[1]{%
+  \vspace{8pt}{\color{cvred}\Large\bfseries\MakeUppercase{#1}\par}\vspace{4pt}}
+% \cventry{dates}{title}{body}
+\newcommand{\cventry}[3]{%
+  \parbox[t]{\datew}{\small\itshape #1}%
+  \parbox[t]{\dimexpr\rightw-\datew}{\textbf{#2}\par\vspace{2pt}\small #3}\par\vspace{9pt}}
